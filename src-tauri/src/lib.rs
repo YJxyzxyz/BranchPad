@@ -3,7 +3,6 @@ use serde::Serialize;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Manager};
-use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -15,7 +14,6 @@ struct Capability {
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct DesktopCapabilities {
-    global_shortcut: Capability,
     tray: Capability,
     app_data_dir: String,
     fallback: String,
@@ -31,20 +29,6 @@ fn show_main_window(app: &AppHandle) {
         let _ = window.show();
         let _ = window.unminimize();
         let _ = window.set_focus();
-    }
-}
-
-fn setup_global_shortcut(app: &AppHandle) -> Capability {
-    let shortcut = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyB);
-    match app.global_shortcut().register(shortcut) {
-        Ok(()) => Capability {
-            available: true,
-            detail: "Ctrl+Alt+B；按住 Ctrl+Alt 再按 B 可呼出或隐藏主窗口".to_owned(),
-        },
-        Err(error) => Capability {
-            available: false,
-            detail: format!("注册失败：{error}"),
-        },
     }
 }
 
@@ -84,27 +68,9 @@ fn setup_tray(app: &AppHandle) -> Capability {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(
-            tauri_plugin_global_shortcut::Builder::new()
-                .with_handler(|app, shortcut, event| {
-                    let expected =
-                        Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyB);
-                    if shortcut == &expected && event.state() == ShortcutState::Pressed {
-                        if let Some(window) = app.get_webview_window("main") {
-                            if window.is_visible().unwrap_or(false) {
-                                let _ = window.hide();
-                            } else {
-                                show_main_window(app);
-                            }
-                        }
-                    }
-                })
-                .build(),
-        )
         .setup(|app| {
             let app_data_dir = app.path().app_data_dir()?;
             let capabilities = DesktopCapabilities {
-                global_shortcut: setup_global_shortcut(app.handle()),
                 tray: setup_tray(app.handle()),
                 app_data_dir: app_data_dir.display().to_string(),
                 fallback: "使用应用启动器或再次启动 BranchPad 打开主窗口；窗口不强制最小化到托盘"

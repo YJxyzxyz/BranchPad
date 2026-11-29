@@ -90,21 +90,12 @@ function App() {
 
         {!desktop && (
           <p className="notice">
-            浏览器预览只验证界面。快捷键、托盘和真实桌面启动必须通过 Tauri
-            另行验收。
+            浏览器预览只验证界面。托盘和真实桌面启动必须通过 Tauri 另行验收。
           </p>
         )}
         {error && <p role="alert">桌面能力读取失败：{error}</p>}
         {capabilities && (
           <dl className="capabilities">
-            <div>
-              <dt>全局快捷键 Ctrl+Alt+B</dt>
-              <dd data-available={capabilities.globalShortcut.available}>
-                {capabilities.globalShortcut.available ? "已注册" : "不可用"}
-                {" · "}
-                {capabilities.globalShortcut.detail}
-              </dd>
-            </div>
             <div>
               <dt>系统托盘</dt>
               <dd data-available={capabilities.tray.available}>

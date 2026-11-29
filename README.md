@@ -6,7 +6,7 @@ BranchPad 是一个本地优先的桌面小工具：切换 Git 分支时，自�
 
 ## 当前状态
 
-项目处于 **M0：技术与数据验证（PR 收尾）**。工具链、Git 只读、监听、原子存储、真实桌面启动和 `.deb` 构建均已实测；全局快捷键与托盘打开存在已记录的 Wayland 限制。验证证据已纳入 [PR #1](https://github.com/YJxyzxyz/BranchPad/pull/1)，最终里程碑状态以 [M0 验证记录](docs/M0_VALIDATION.md) 和路线图为准，不提前宣称 BP-013、BP-014 或完整 MVP 通过。
+**M0 已完成，M1 尚未开始。** 工具链、Git 只读、监听、原子存储、真实桌面启动和 `.deb` 构建均已实测，用户已完成人工复核。后续不提供全局快捷键；窗口呼出使用应用启动器、单实例机制与托盘。验证证据见 [PR #1](https://github.com/YJxyzxyz/BranchPad/pull/1)，完整 MVP 和其他里程碑尚未宣称通过。
 
 ## MVP 体验
 
@@ -44,7 +44,7 @@ MVP 优先支持 Linux。命令仅支持复制，不直接执行；数据只保�
 ### 前提
 
 - Node.js `>=22.22.2 <23` 与 npm 10；版本由 `package.json` 和锁文件约束。
-- Rust / Cargo `>=1.90`（当前全局快捷键插件的最低要求），并安装 `rustfmt`、`clippy`。
+- Rust / Cargo `>=1.90`（当前验证基线），并安装 `rustfmt`、`clippy`。
 - Git。
 - Tauri 2 的 Linux 系统依赖。
 
@@ -53,7 +53,7 @@ Ubuntu / Debian 的管理员安装命令如下；M0 没有也不会自动使用 
 ```bash
 sudo apt update
 sudo apt install build-essential curl wget file libssl-dev libgtk-3-dev \
-  libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+  libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev
 ```
 
 本次验证中的用户级 Node.js 位于 `~/.local/share/branchpad-tools/node/bin`，Rust 位于 `~/.cargo/bin`。对应 shell 可执行：

@@ -4,7 +4,6 @@ import App from "./App";
 import type { DesktopCapabilities } from "./desktop";
 
 const capabilities: DesktopCapabilities = {
-  globalShortcut: { available: true, detail: "Ctrl+Alt+B" },
   tray: { available: false, detail: "测试环境无托盘" },
   appDataDir: "/virtual/app-data",
   fallback: "通过应用启动器重新打开主窗口",
@@ -33,7 +32,7 @@ describe("M0 runtime status", () => {
 
     expect(await screen.findByText("浏览器预览")).toBeInTheDocument();
     expect(
-      screen.getByText(/快捷键、托盘和真实桌面启动必须通过 Tauri/),
+      screen.getByText(/托盘和真实桌面启动必须通过 Tauri/),
     ).toBeInTheDocument();
   });
 
@@ -45,7 +44,7 @@ describe("M0 runtime status", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "桌面能力读取失败：虚拟桌面错误",
     );
-    expect(screen.queryByText("已注册 · Ctrl+Alt+B")).not.toBeInTheDocument();
+    expect(screen.queryByText(/已创建 ·/)).not.toBeInTheDocument();
   });
 
   it("renders real backend capability results and refreshes on demand", async () => {
@@ -54,7 +53,6 @@ describe("M0 runtime status", () => {
     render(<App />);
 
     expect(await screen.findByText("Tauri 桌面运行时")).toBeInTheDocument();
-    expect(screen.getByText(/已注册 · Ctrl\+Alt\+B/)).toBeInTheDocument();
     expect(screen.getByText(/不可用 · 测试环境无托盘/)).toBeInTheDocument();
     expect(screen.getByText("/virtual/app-data")).toBeInTheDocument();
 

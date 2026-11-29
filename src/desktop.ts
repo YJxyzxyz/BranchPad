@@ -6,7 +6,6 @@ export type Capability = {
 };
 
 export type DesktopCapabilities = {
-  globalShortcut: Capability;
   tray: Capability;
   appDataDir: string;
   fallback: string;
