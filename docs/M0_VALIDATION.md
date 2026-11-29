@@ -2,7 +2,7 @@
 
 ## 结论与范围
 
-- 状态：**进行中（技术与桌面复验已完成，PR 记录与审查收尾），不进入 M1。**
+- 状态：**进行中（技术与桌面复验已完成，[PR #1](https://github.com/YJxyzxyz/BranchPad/pull/1) 审查收尾），不进入 M1。**
 - 任务分支：`chore/m0-toolchain`。
 - 验证日期：2026-11-29。
 - 对应验收：M0 技术验证；不提前宣告任何 `BP-*` 通过。
@@ -208,4 +208,4 @@ npm run tauri build
 - 浏览器 E2E 只验证界面声明和本地网络边界，不能替代 Linux 桌面验收。
 - 上游 [`global-hotkey` Wayland issue](https://github.com/tauri-apps/global-hotkey/issues/28) 说明 Linux 全局快捷键仅支持 X11。本次实测进一步确认：注册成功不代表按键可用；当前桌面下快捷键与托盘恢复均有失败路径，BP-013、BP-014 不得提前标记通过。
 - 再次启动作为备用入口会创建第二个实例，而不是聚焦既有实例；M3 应评估单实例和可靠的窗口恢复策略。
-- 本文已提交到任务分支，但路线图的最后一项退出条件要求证据进入对应 PR；在 PR 建立并审查前，M0 保持“进行中”，不进入 M1。
+- 本文及验证证据已记录在 [PR #1](https://github.com/YJxyzxyz/BranchPad/pull/1)；在 PR 审查完成前，M0 保持“进行中”，不进入 M1。

@@ -6,7 +6,7 @@ BranchPad 是一个本地优先的桌面小工具：切换 Git 分支时，自�
 
 ## 当前状态
 
-项目处于 **M0：技术与数据验证（PR 收尾）**。工具链、Git 只读、监听、原子存储、真实桌面启动和 `.deb` 构建均已实测；全局快捷键与托盘打开存在已记录的 Wayland 限制。最终里程碑状态以 [M0 验证记录](docs/M0_VALIDATION.md) 和路线图为准，不提前宣称 BP-013、BP-014 或完整 MVP 通过。
+项目处于 **M0：技术与数据验证（PR 收尾）**。工具链、Git 只读、监听、原子存储、真实桌面启动和 `.deb` 构建均已实测；全局快捷键与托盘打开存在已记录的 Wayland 限制。验证证据已纳入 [PR #1](https://github.com/YJxyzxyz/BranchPad/pull/1)，最终里程碑状态以 [M0 验证记录](docs/M0_VALIDATION.md) 和路线图为准，不提前宣称 BP-013、BP-014 或完整 MVP 通过。
 
 ## MVP 体验
 
