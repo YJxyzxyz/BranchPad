@@ -43,7 +43,7 @@ flowchart LR
 - [x] 验证 Markdown 原子写入、写入失败和重启恢复。
 - [x] 确定应用数据目录、仓库 ID、分支抽屉 ID 和数据格式版本。
 
-实际命令、环境、证据和阻塞项见 [M0 技术与数据验证记录](M0_VALIDATION.md)，路径与格式定义见 [数据契约](DATA_FORMAT.md)。
+实际命令、环境、证据和阻塞项见 [M0 技术与数据验证记录](M0_VALIDATION.md)，路径与格式定义见 [数据契约](DATA_FORMAT.md)。核心实现与首次验证绑定提交为 [`2a1d497`](https://github.com/YJxyzxyz/BranchPad/commit/2a1d4970a75495eec695177c9efd52444923bc3a)。
 
 ### 退出条件
 
