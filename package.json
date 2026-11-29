@@ -1,0 +1,50 @@
+{
+  "name": "branchpad",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "npm@10.9.9",
+  "engines": {
+    "node": ">=22.22.2 <23"
+  },
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "vite",
+    "check": "npm run check:frontend && npm run check:rust",
+    "check:frontend": "prettier --check . && tsc --noEmit && eslint .",
+    "check:rust": "npm run check:rust:core && npm run check:rust:app",
+    "check:rust:core": "cargo fmt --all --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/core/Cargo.toml --all-targets --features test-utils -- -D warnings",
+    "check:rust:app": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+    "test": "npm run test:unit && npm run test:core",
+    "test:unit": "vitest run",
+    "test:core": "cargo test --manifest-path src-tauri/core/Cargo.toml --features test-utils -- --test-threads=1",
+    "test:e2e": "playwright test",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@tauri-apps/cli": "^2.13.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

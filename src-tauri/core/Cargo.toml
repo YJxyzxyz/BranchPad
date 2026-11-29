@@ -1,0 +1,16 @@
+[package]
+name = "branchpad-core"
+version = "0.0.0"
+description = "Git read-only and local storage primitives for BranchPad"
+edition = "2021"
+rust-version = "1.77.2"
+
+[features]
+test-utils = []
+
+[dependencies]
+notify = "8.2"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"

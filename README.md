@@ -6,7 +6,7 @@ BranchPad 是一个本地优先的桌面小工具：切换 Git 分支时，自�
 
 ## 当前状态
 
-项目处于 **M0：技术与数据验证**。当前仓库包含产品路线、验收标准和 AI 协作流程，尚无应用代码；不得据此宣称应用已经可运行。
+项目处于 **M0：技术与数据验证（进行中）**。仓库已包含最小 Tauri 2 / React 脚手架，以及独立的 Git 只读检测、HEAD 监听和 Markdown 原子存储核心。完整桌面启动、系统托盘、全局快捷键与安装包仍须按 [M0 验证记录](docs/M0_VALIDATION.md) 的结果判断；浏览器预览不等于桌面验收。
 
 ## MVP 体验
 
@@ -39,8 +39,55 @@ MVP 优先支持 Linux。命令仅支持复制，不直接执行；数据只保�
 
 上述是当前架构约束；若技术验证证明目标平台不可行，必须先在 PR 中记录证据并同步修改路线图与本说明，再更换方案。
 
+## 本地开发
+
+### 前提
+
+- Node.js `>=22.22.2 <23` 与 npm 10；版本由 `package.json` 和锁文件约束。
+- Rust / Cargo `>=1.90`（当前全局快捷键插件的最低要求），并安装 `rustfmt`、`clippy`。
+- Git。
+- Tauri 2 的 Linux 系统依赖。
+
+Ubuntu / Debian 的管理员安装命令如下；M0 没有也不会自动使用 `sudo`：
+
+```bash
+sudo apt update
+sudo apt install build-essential curl wget file libssl-dev libgtk-3-dev \
+  libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+```
+
+本次验证中的用户级 Node.js 位于 `~/.local/share/branchpad-tools/node/bin`，Rust 位于 `~/.cargo/bin`。对应 shell 可执行：
+
+```bash
+export PATH="$HOME/.local/share/branchpad-tools/node/bin:$HOME/.cargo/bin:$PATH"
+```
+
+### 命令
+
+```bash
+npm ci                 # 按锁文件安装依赖
+npm run dev            # 真实 Tauri 开发启动，不是浏览器替代
+npm run check          # 前端格式、类型、ESLint 与全部 Rust 静态检查
+npm test               # React 单元测试与 Rust 核心集成测试
+npm run test:e2e       # Playwright Firefox 浏览器 M0 冒烟测试
+npm run build          # TypeScript 检查与前端生产构建
+npm run tauri build    # Tauri 桌面应用及 Debian 安装包构建
+```
+
+`npm run test:e2e` 只覆盖浏览器中的界面声明与外部请求边界，不能代替真实桌面走查。首次运行前需执行 `npx playwright install firefox`，不要用 `--with-deps` 隐式请求管理员权限。
+
+可单独运行不受 GTK/WebKit 开发库限制的核心检查：
+
+```bash
+npm run check:frontend
+npm run check:rust:core
+npm run test:core
+```
+
+桌面不可用或系统依赖未安装时，验证记录必须明确列出失败或阻塞；不得通过删除检查、跳过测试或把浏览器结果改名为桌面结果来规避。
+
 ## 开发协作
 
-应用脚手架落地后，仓库应统一提供检查、测试、构建和端到端验收命令。具体命令契约与完成定义见 [AGENTS.md](AGENTS.md)。
+数据目录、仓库 ID、分支抽屉 ID、Markdown 格式版本和失败语义见 [数据契约](docs/DATA_FORMAT.md)。M0 实测证据与剩余限制见 [验证记录](docs/M0_VALIDATION.md)。
 
-在公开发布前，还需补齐开源许可证、贡献指南、安装说明、演示 GIF 和隐私说明。
+具体命令契约与完成定义见 [AGENTS.md](AGENTS.md)。在公开发布前，还需补齐开源许可证、贡献指南、安装说明、演示 GIF 和隐私说明。
