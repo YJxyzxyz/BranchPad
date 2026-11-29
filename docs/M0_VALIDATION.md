@@ -2,52 +2,52 @@
 
 ## 结论与范围
 
-- 状态：**进行中，尚未满足全部退出条件，不进入 M1。**
+- 状态：**进行中（技术与桌面复验已完成，PR 记录与审查收尾），不进入 M1。**
 - 任务分支：`chore/m0-toolchain`。
 - 验证日期：2026-11-29。
 - 对应验收：M0 技术验证；不提前宣告任何 `BP-*` 通过。
 - 用户场景：确认 BranchPad 的桌面技术、Git 只读检测和本地数据格式有真实可执行基础。
 - 本次不做：仓库管理闭环、自动抽屉切换、命令/链接管理、账号、云同步、AI/Agent、命令执行或发布。
 
-源代码验证提交 SHA：`2a1d4970a75495eec695177c9efd52444923bc3a`。上述核心测试、前端检查和桌面失败均在该源码状态上执行；后续文档提交不改变实现。
+源代码验证提交 SHA：`2a1d4970a75495eec695177c9efd52444923bc3a`。初次验证和系统依赖安装后的全部复验均在同一源码状态上执行；后续文档提交不改变实现。
 
 ## 环境
 
-| 项目               | 实测值                                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| 操作系统           | Ubuntu 26.04.1 LTS，Linux x86_64                                                                               |
-| 桌面 / 显示服务器  | GNOME Shell 50.1（Ubuntu）/ Wayland                                                                            |
-| 显示会话           | `DISPLAY=:0`，`WAYLAND_DISPLAY=wayland-0`，用户 D-Bus 会话可用                                                 |
-| Git                | 2.53.0                                                                                                         |
-| Node.js / npm      | 22.23.5 / 10.9.9，用户级安装                                                                                   |
-| Rust / Cargo       | 1.100.1 / 1.100.1；rustfmt 1.11.0、clippy 0.1.100，stable 用户级安装                                           |
-| Tauri / 快捷键插件 | 2.13.0 / 2.4.1；wry 0.58.2，tauri-build 2.8.0                                                                  |
-| Tauri Linux 开发库 | `gtk+-3.0`、`webkit2gtk-4.1`、`javascriptcoregtk-4.1`、`libsoup-3.0`、`librsvg-2.0` 的 pkg-config 检查均未找到 |
-| 其他构建前提       | 系统没有 `cc`、`gcc`、`make`，`build-essential` 未安装；核心补验使用用户级 Zig 0.17.1                          |
-| GUI 自动化         | 真实显示会话存在；`xdotool`、`wmctrl`、Xvfb 不存在                                                             |
-| 桌面服务           | 用户会话中的 StatusNotifierWatcher 与 desktop portal Ping 成功；这不等于应用托盘或快捷键验收通过               |
+| 项目               | 实测值                                                                                                               |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| 操作系统           | Ubuntu 26.04.1 LTS，Linux x86_64                                                                                     |
+| 桌面 / 显示服务器  | GNOME Shell 50.1（Ubuntu）/ Wayland                                                                                  |
+| 显示会话           | `DISPLAY=:0`，`WAYLAND_DISPLAY=wayland-0`，用户 D-Bus 会话可用                                                       |
+| Git                | 2.53.0                                                                                                               |
+| Node.js / npm      | 22.23.5 / 10.9.9，用户级安装                                                                                         |
+| Rust / Cargo       | 1.100.1 / 1.100.1；rustfmt 1.11.0、clippy 0.1.100，stable 用户级安装                                                 |
+| Tauri / 快捷键插件 | 2.13.0 / 2.4.1；wry 0.58.2，tauri-build 2.8.0                                                                        |
+| Tauri Linux 开发库 | glib 2.88.0、GTK 3.24.52、WebKitGTK/JavaScriptCoreGTK 2.52.6、libsoup 3.6.6、librsvg 2.61.3 等均通过 pkg-config 检查 |
+| 其他构建前提       | GCC 15.2.0、GNU Make 4.4.1、`build-essential` 已安装；最终复验使用系统工具链，不使用 Zig                             |
+| GUI 自动化         | libxdo/XTEST、GNOME D-Bus、WebKit HTTP inspector；截图与 Shell Introspect 被系统策略拒绝                             |
+| 桌面服务           | BranchPad StatusNotifier 对象、菜单与退出已实测；快捷键和托盘打开的限制见下文                                        |
 
 ## M0 检查矩阵
 
-| M0 项目                               | 状态                   | 当前证据或限制                                                                        |
-| ------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------- |
-| MVP 范围、路线图、验收矩阵和开发约束  | 已验证                 | 初始文档已存在，本次复核并保持 M0 范围                                                |
-| Node.js / npm                         | 已验证                 | 实际执行 `node --version`、`npm --version`                                            |
-| Rust / Cargo / rustfmt / clippy       | 核心通过，应用阻塞     | 版本命令、`cargo fmt --check` 与核心 clippy 通过；应用 clippy 因系统开发库缺失失败    |
-| Tauri Linux 系统依赖                  | 阻塞                   | 缺少编译器、GTK/WebKit 等开发库，且本任务禁止使用 sudo                                |
-| 最小应用脚手架和命令入口              | 前端已检查，桌面待验证 | Tauri CLI 2.13.0；前端静态检查、单测和构建通过，不能以文件存在代替桌面启动            |
-| 前端生产构建                          | 通过                   | `npm run build`：TypeScript 与 Vite 8.4.0 构建成功                                    |
-| 浏览器 E2E                            | 通过（不代表桌面）     | `npm run test:e2e`：Playwright Firefox 1 个场景通过                                   |
-| 真实 Tauri 开发启动                   | 阻塞                   | `npm run dev` 在 glib-sys 构建阶段失败，未出现桌面窗口                                |
-| 全局快捷键与降级入口                  | 阻塞                   | 上游说明 Linux 仅支持 X11；当前 Wayland 下尚未对 BranchPad 窗口实测，不能预判注册结果 |
-| 系统托盘与降级入口                    | 阻塞                   | 未对 BranchPad 托盘实测；宿主服务 Ping 不是验收                                       |
-| 普通、空、detached、中文分支只读检测  | 通过                   | 4 个集成测试通过，全部使用临时 Git 仓库并对比状态                                     |
-| `.git/HEAD` 外部变化监听              | 通过                   | 监听 `.git` 并过滤 HEAD，连续两次外部切换均在 2 秒超时内收到事件                      |
-| 低频轮询与手动刷新兜底                | 通过                   | 轮询与手动刷新集成测试通过，默认轮询间隔 1 秒                                         |
-| Markdown 原子写入、重启恢复和失败保护 | 通过                   | 4 个存储测试通过；替换前故障保留旧字节、无正式半文件，重试与重建 Store 恢复成功       |
-| 数据目录、仓库 ID、抽屉 ID、格式版本  | 通过                   | 数据目录 2 项、ID/空数据/版本 4 项测试通过；见 [数据契约](DATA_FORMAT.md)             |
-| 受管仓库无污染                        | 通过                   | 各 Git 状态、监听及存储操作前后的 `git status --porcelain` 完全一致                   |
-| Linux 桌面应用与 `.deb` 构建          | 阻塞                   | `npm run tauri build` 在 release glib-sys 阶段失败，无二进制或 `.deb`                 |
+| M0 项目                               | 状态                 | 当前证据或限制                                                                  |
+| ------------------------------------- | -------------------- | ------------------------------------------------------------------------------- |
+| MVP 范围、路线图、验收矩阵和开发约束  | 已验证               | 初始文档已存在，本次复核并保持 M0 范围                                          |
+| Node.js / npm                         | 已验证               | 实际执行 `node --version`、`npm --version`                                      |
+| Rust / Cargo / rustfmt / clippy       | 通过                 | 系统 GCC 下完整 `npm run check` 通过，覆盖全部核心与应用目标                    |
+| Tauri Linux 系统依赖                  | 通过                 | `tauri info` 环境项全部通过，完整应用编译、链接与打包成功                       |
+| 最小应用脚手架和命令入口              | 通过                 | 真实开发窗口和解包 release 均启动成功，前端静态检查与构建通过                   |
+| 前端生产构建                          | 通过                 | `npm run build`：TypeScript 与 Vite 8.4.0 构建成功                              |
+| 浏览器 E2E                            | 通过（不代表桌面）   | `npm run test:e2e`：Playwright Firefox 1 个场景通过                             |
+| 真实 Tauri 开发启动                   | 通过                 | Wayland 和 X11-on-Wayland 开发窗口均真实启动，DOM 状态正确                      |
+| 全局快捷键与降级入口                  | 限制已实测           | 注册成功，但两种后端的合成按键均未送达回调；再次启动可打开新窗口，BP-013 不通过 |
+| 系统托盘与降级入口                    | 部分通过，限制已实测 | 托盘注册与退出通过；打开未恢复最小化窗口；再次启动有效，BP-014 不通过           |
+| 普通、空、detached、中文分支只读检测  | 通过                 | 4 个集成测试通过，全部使用临时 Git 仓库并对比状态                               |
+| `.git/HEAD` 外部变化监听              | 通过                 | 监听 `.git` 并过滤 HEAD，连续两次外部切换均在 2 秒超时内收到事件                |
+| 低频轮询与手动刷新兜底                | 通过                 | 轮询与手动刷新集成测试通过，默认轮询间隔 1 秒                                   |
+| Markdown 原子写入、重启恢复和失败保护 | 通过                 | 4 个存储测试通过；替换前故障保留旧字节、无正式半文件，重试与重建 Store 恢复成功 |
+| 数据目录、仓库 ID、抽屉 ID、格式版本  | 通过                 | 数据目录 2 项、ID/空数据/版本 4 项测试通过；见 [数据契约](DATA_FORMAT.md)       |
+| 受管仓库无污染                        | 通过                 | 各 Git 状态、监听及存储操作前后的 `git status --porcelain` 完全一致             |
+| Linux 桌面应用与 `.deb` 构建          | 通过                 | release 与 1.82 MiB `.deb` 成功生成；临时解包启动、托盘退出和本地资源检查通过   |
 
 ## 实际执行记录
 
@@ -141,11 +141,11 @@ M0 直接依赖均来自官方或持续发布的主流生态项目；npm 版本�
 | ESLint / Prettier                        | 静态检查与统一格式                                         | 开发        |
 | `tempfile`                               | 隔离临时 Git 仓库和应用数据目录，不接触私人仓库            | 开发        |
 
-Zig 0.17.1 只是为当前机器缺失的 `cc` 实际使用的用户级验证工具，不属于项目清单、运行依赖或发布依赖。安装 `build-essential` 后应使用系统工具链重新验证，不再依赖这条临时路径。
+Zig 0.17.1 只是为当前机器缺失的 `cc` 实际使用的用户级验证工具，不属于项目清单、运行依赖或发布依赖。安装 `build-essential` 后已全部改用系统工具链复验，不再依赖这条临时路径。
 
-## 管理员介入
+## 管理员介入与复验
 
-本任务未执行 sudo。当前必须的管理员命令为：
+本任务未执行 sudo。初次阻塞所需的管理员命令为：
 
 ```bash
 sudo apt update
@@ -153,26 +153,51 @@ sudo apt install build-essential curl wget file libssl-dev libgtk-3-dev \
   libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
 ```
 
-安装后还需重新执行真实桌面启动、快捷键、托盘和 `npm run tauri build`。在这些限制解除前，M0 保持“进行中”。
+用户安装后，pkg-config 和 `tauri info` 已确认依赖齐全，最终复验全部使用系统 GCC，不再使用 Zig。
 
-解除阻塞后的复验顺序：
+## 系统依赖安装后的复验
+
+### 标准检查与构建
 
 ```bash
 export PATH="$HOME/.local/share/branchpad-tools/node/bin:$HOME/.cargo/bin:$PATH"
-npm ci
 npm run check
+# 通过：前端、核心 Rust、应用 Rust 全部通过，包含应用 clippy -D warnings。
+
 npm test
+# 通过：3 个 Vitest 单元测试 + 12 个 Rust 核心集成测试。
+
 npm run test:e2e
+# 通过：1 个 Playwright Firefox 场景。
+
 npm run build
-npm run dev
+# 通过：TypeScript 与 Vite 生产构建。
+
+npm run tauri build
+# 通过：release 二进制和 BranchPad_0.0.0_amd64.deb（1.82 MiB）。
 ```
 
-1. 确认主窗口真实出现，状态页数据目录为系统应用数据目录，不是受管仓库。
-2. 在当前 Wayland 会话按 `Ctrl+Alt+B`，验证隐藏、再次呼出、聚焦及状态提示；仅凭注册成功不算通过。
-3. 若 Wayland 不可用，执行 `GDK_BACKEND=x11 npm run dev` 重测 X11 降级路径，并分别记录结果。
-4. 右键托盘图标，实际执行“打开 BranchPad”和“退出”；托盘不可见时验证应用启动器能重新打开主窗口。
-5. 关闭并重新启动应用，确认不依赖浏览器预览，也没有因快捷键或托盘失败而无法退出。
-6. 最后执行 `npm run tauri build`，只有桌面二进制和 `.deb` 真实生成后才勾选构建验证。
+安装包 SHA-256：
+
+```text
+43d424ecb38afeadc5a32c653cea8ae78260567459cd8972d119e102e6fcc001
+```
+
+### 真实桌面与生产冒烟
+
+- 执行 `npm run dev`，Wayland 开发二进制成功启动；随后执行 `GDK_BACKEND=x11 npm run dev`，X11-on-Wayland 窗口也成功启动。
+- 通过仅限本机的 `WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9223` 读取真实 DOM：两种后端均显示快捷键“已注册”、托盘“已创建”，数据目录为 `/home/shaw/.local/share/com.branchpad.dev`。该调试端口仅用于验收，默认不启用。
+- 通过 StatusNotifierWatcher 和 `com.canonical.dbusmenu` 读取到标题 `branchpad` 及菜单“打开 BranchPad”（ID 2）和“退出”（ID 3），不是仅检查宿主服务是否存在。
+- 临时解包 `.deb` 后直接启动其中的 release 二进制，Wayland 生产窗口显示相同正确状态；资源仅为 `tauri://localhost` 的 JS/CSS，无远程资源请求。托盘退出使进程以状态码 0 结束。
+- GNOME Screenshot 和 Shell Introspect 接口均被系统策略拒绝，因此没有截图证据；验收证据来自真实 DOM、窗口属性、D-Bus 菜单和进程状态。
+
+### 快捷键、托盘打开与备用入口
+
+- 在 Wayland 和 X11-on-Wayland 下分别使用 libxdo 窗口序列与 XTEST 发送 `Ctrl+Alt+B`，`document.visibilityState` 均保持 `visible`。临时处理器日志没有收到任何事件，已排除匹配条件问题并删除诊断日志。
+- `/dev/uinput` 仅 root 可写，未进行内核级/物理按键注入。当前只能判定注册成功但合成按键行为不可用，**BP-013 不通过**；物理按键可作为后续人工补充证据。
+- X11 窗口最小化后为 `hidden`，点击托盘“打开 BranchPad”后仍为 `hidden` 且未聚焦，故托盘打开路径在当前桌面不可靠，**BP-014 不通过**。
+- 保持上述状态再次启动 BranchPad，实际出现第二个主窗口，证明“再次启动打开主窗口”的备用入口有效；同时确认当前允许多实例，后续桌面体验阶段需处理该限制。
+- 各实例均通过托盘“退出”正常关闭。最终无 BranchPad 进程，1420、9222、9223、9224 端口均未监听。
 
 ## 已知限制
 
@@ -181,4 +206,6 @@ npm run dev
 - detached HEAD 使用提交 ID 作为抽屉身份，M0 不承诺后续 detached 工作流。
 - 故障注入覆盖原子替换前失败；断电崩溃、目录同步失败后的界面恢复不属于本次通过范围。
 - 浏览器 E2E 只验证界面声明和本地网络边界，不能替代 Linux 桌面验收。
-- 上游 [`global-hotkey` Wayland issue](https://github.com/tauri-apps/global-hotkey/issues/28) 说明 Linux 全局快捷键仅支持 X11。当前 GNOME/Wayland 下必须分别实测注册结果与实际按键事件，并验证应用启动器降级入口；仅凭注册成功也不能代替按键走查。
+- 上游 [`global-hotkey` Wayland issue](https://github.com/tauri-apps/global-hotkey/issues/28) 说明 Linux 全局快捷键仅支持 X11。本次实测进一步确认：注册成功不代表按键可用；当前桌面下快捷键与托盘恢复均有失败路径，BP-013、BP-014 不得提前标记通过。
+- 再次启动作为备用入口会创建第二个实例，而不是聚焦既有实例；M3 应评估单实例和可靠的窗口恢复策略。
+- 本文已提交到任务分支，但路线图的最后一项退出条件要求证据进入对应 PR；在 PR 建立并审查前，M0 保持“进行中”，不进入 M1。
